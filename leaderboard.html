@@ -33,10 +33,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/redesign.css?v=26" />
+  <link rel="stylesheet" href="css/redesign.css?v=27" />
   <style>
-    .lb-wrap { max-width: 680px; margin: 0 auto; padding: 96px 20px 140px; }
-    .lb-hero { text-align: center; margin-bottom: 34px; }
+    .lb-wrap { max-width: 700px; margin: 0 auto; padding: 36px 20px 120px; }
+    .lb-hero { text-align: center; margin-bottom: 30px; }
     .lb-hero h1 { font-family: var(--font-display); font-size: clamp(26px, 6vw, 36px); font-weight: 800; margin-bottom: 8px; }
     .lb-hero p { color: var(--text-dim); font-size: 14.5px; }
     .lb-period { display: inline-flex; align-items: center; gap: 7px; background: var(--surface-2); border: 1px solid var(--border-soft); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--text-dim); margin-top: 12px; }
@@ -53,9 +53,10 @@
     .lb-tab:hover { border-color: var(--primary); color: var(--text); }
     .lb-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 6px 18px rgba(79,140,255,0.35); }
 
-    .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; align-items: end; margin-bottom: 28px; }
+    .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; align-items: end; margin-bottom: 24px; }
     .pod { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px; padding: 18px 10px 14px; text-align: center; position: relative; }
-    .pod.first { padding: 26px 10px 18px; border-color: var(--accent); box-shadow: 0 0 30px rgba(246,185,59,0.12); }
+    .pod.first { padding: 26px 10px 18px; border-color: var(--accent); box-shadow: 0 0 30px rgba(246,185,59,0.14); }
+    .pod.me { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
     .pod .medal { width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;font-weight:800;font-family:var(--font-display);font-size:15px;background:var(--surface-3);border:1px solid var(--border);color:var(--text-dim); }
     .pod.first .medal { background:linear-gradient(135deg,var(--accent),#ff8a3d);color:var(--accent-ink);border-color:transparent; }
     .pod .ava, .pod .ava-i { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; display: block; }
@@ -67,19 +68,19 @@
     .lb-list { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px; overflow: hidden; }
     .lb-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--border-soft); }
     .lb-row:last-child { border-bottom: none; }
-    .lb-row.me { background: rgba(79,140,255,0.08); border-left: 3px solid var(--primary); }
+    .lb-row.me { background: var(--primary-soft); border-left: 3px solid var(--primary); }
     .lb-rank { width: 34px; text-align: center; font-weight: 800; font-family: var(--font-display); color: var(--text-dim); font-size: 15px; flex-shrink: 0; }
     .lb-ava, .lb-ava-i { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .lb-ava-i { background: var(--surface-3); border: 1px solid var(--border); font-weight: 800; font-size: 15px; display: grid; place-items: center; }
     .lb-name { flex: 1; min-width: 0; font-weight: 600; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lb-name .you { font-size: 11px; background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 999px; margin-left: 8px; font-weight: 700; }
+    .lb-name .you, .pod .you { font-size: 10.5px; background: var(--primary); color: #fff; padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-weight: 800; }
     .lb-score { font-weight: 800; font-family: var(--font-display); font-size: 17px; color: var(--accent); }
     .lb-att { font-size: 11.5px; color: var(--text-faint); text-align: right; }
 
-    .lb-empty { text-align: center; padding: 70px 20px; color: var(--text-dim); }
-    .lb-cta { text-align: center; margin-top: 26px; }
+    .lb-empty { text-align: center; padding: 60px 20px; color: var(--text-dim); }
+    .lb-cta { text-align: center; margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     @media (max-width: 480px) {
-      .lb-wrap { padding: 80px 14px 120px; }
+      .lb-wrap { padding: 24px 14px 110px; }
       .lb-row { padding: 12px 14px; gap: 10px; }
       .lb-rank { width: 26px; }
     }
@@ -104,24 +105,26 @@
       <button class="lb-tab active" data-period="monthly" role="tab" aria-selected="true">30 hari</button>
     </div>
     <div id="lb-content">
-      <div class="lb-empty"><p>Memuat peringkat…</p></div>
+      <div class="skel" style="height:170px;margin-bottom:14px"></div>
+      <div class="skel" style="height:260px"></div>
     </div>
     <div class="lb-cta">
-      <a href="./" class="btn btn-primary">Ikut test, masuk papan skor →</a>
+      <a href="/?autostart=fulltest" class="btn btn-accent">Mulai Full Test sekarang →</a>
+      <a href="/" class="btn btn-soft">Kembali ke Beranda</a>
     </div>
   </main>
   <div id="bottomnav-mount"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="js/supabase-config.js?v=26"></script>
-  <script src="js/timer.js?v=26"></script>
-  <script src="js/auth.js?v=26"></script>
-  <script src="js/bottomnav.js?v=26"></script>
+  <script src="js/supabase-config.js?v=27"></script>
+  <script src="js/storage.js?v=27"></script>
+  <script src="js/timer.js?v=27"></script>
+  <script src="js/auth.js?v=27"></script>
+  <script src="js/bottomnav.js?v=27"></script>
   <script>
     (function () {
       var content = document.getElementById("lb-content");
       function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-      // Anonimkan: "Budi Santoso" → "Budi S."
       function shortName(n) {
         n = (n || "Peserta").trim();
         var parts = n.split(/\s+/);
@@ -136,7 +139,13 @@
         return "A1";
       }
 
-      function render(rows, myId) {
+      function isMe(row, myName) {
+        if (!myName || !row) return false;
+        var raw = (row.player_name || row.full_name || "").trim().toLowerCase();
+        return raw && raw === myName.trim().toLowerCase();
+      }
+
+      function render(rows, myName) {
         if (!rows.length) {
           content.innerHTML =
             '<div class="lb-empty">' +
@@ -148,35 +157,37 @@
         }
         var top3 = rows.slice(0, 3), rest = rows.slice(3);
         var medals = ["1","2","3"];
-        var order = [1, 0, 2]; // 2nd, 1st, 3rd visual order
+        var order = [1, 0, 2];
 
         var podiumHtml = '<div class="podium">' + order.map(function (i) {
           var r = top3[i];
           if (!r) return "<div></div>";
+          var me = isMe(r, myName);
           var nm = shortName(r.player_name || r.full_name);
           var ava = r.avatar_url
             ? '<img class="ava" src="' + esc(r.avatar_url) + '" alt="" referrerpolicy="no-referrer">'
             : '<span class="ava-i">' + esc(nm.charAt(0).toUpperCase()) + "</span>";
-          return '<div class="pod' + (i === 0 ? " first" : "") + '">' +
+          return '<div class="pod' + (i === 0 ? " first" : "") + (me ? " me" : "") + '">' +
             '<span class="medal">' + medals[i] + "</span>" + ava +
-            '<div class="nm">' + esc(nm) + "</div>" +
+            '<div class="nm">' + esc(nm) + (me ? '<span class="you">Kamu</span>' : "") + "</div>" +
             '<div class="sc">' + r.best_score + "</div>" +
             '<div class="att">' + cefrOf(r.best_score) + " · " + r.attempts + " test</div>" +
           "</div>";
         }).join("") + "</div>";
 
-        var listHtml = '<div class="lb-list">' + rest.map(function (r, i) {
+        var listHtml = rest.length ? '<div class="lb-list">' + rest.map(function (r, i) {
+          var me = isMe(r, myName);
           var nm = shortName(r.player_name || r.full_name);
           var ava = r.avatar_url
             ? '<img class="lb-ava" src="' + esc(r.avatar_url) + '" alt="" referrerpolicy="no-referrer">'
             : '<span class="lb-ava-i">' + esc(nm.charAt(0).toUpperCase()) + "</span>";
-          return '<div class="lb-row">' +
+          return '<div class="lb-row' + (me ? " me" : "") + '">' +
             '<span class="lb-rank">' + (i + 4) + "</span>" + ava +
-            '<span class="lb-name">' + esc(nm) + "</span>" +
-            '<span class="lb-att">' + cefrOf(r.best_score) + "</span>" +
+            '<span class="lb-name">' + esc(nm) + (me ? '<span class="you">Kamu</span>' : "") + "</span>" +
+            '<span class="lb-att">' + cefrOf(r.best_score) + " · " + r.attempts + "x</span>" +
             '<span class="lb-score">' + r.best_score + "</span>" +
           "</div>";
-        }).join("") + "</div>";
+        }).join("") + "</div>" : "";
 
         content.innerHTML = podiumHtml + listHtml;
       }
@@ -185,11 +196,13 @@
 
       function load(period) {
         currentPeriod = period;
-        content.innerHTML = '<div class="lb-empty"><p>Memuat peringkat…</p></div>';
+        content.innerHTML = '<div class="skel" style="height:170px;margin-bottom:14px"></div><div class="skel" style="height:240px"></div>';
         if (!window.ToeflAuth) { render([], null); return; }
         ToeflAuth.init().then(function () {
           Promise.all([ToeflAuth.fetchLeaderboard(30, period), ToeflAuth.getUser()]).then(function (rs) {
-            render(rs[0], rs[1] ? rs[1].id : null);
+            var user = rs[1];
+            var myName = user && user.user_metadata ? (user.user_metadata.full_name || user.user_metadata.name || "") : "";
+            render(rs[0], myName);
           });
         });
       }
@@ -208,8 +221,8 @@
         });
         load(currentPeriod);
       }
-      document.addEventListener("DOMContentLoaded", init);
-      if (document.readyState !== "loading") init();
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
     })();
   </script>
 </body>

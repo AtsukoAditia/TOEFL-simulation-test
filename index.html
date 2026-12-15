@@ -113,7 +113,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/redesign.css?v=26" />
+  <link rel="stylesheet" href="css/redesign.css?v=27" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -176,17 +176,17 @@
           <p class="lead">Tes TOEFL gratis online — pilih level kamu, kerjakan latihan TOEFL ITP dengan timer, langsung lihat skor + pembahasan. Cocok untuk anak, pelajar, sampai profesional.</p>
           <div class="hero-cta-row">
             <button class="btn btn-accent btn-lg" onclick="App.openFullTestPicker()">
-              Mulai Sekarang
+              Mulai Full Test
               <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
-            <button class="btn btn-ghost btn-lg" onclick="document.getElementById('panduan').scrollIntoView({behavior:'smooth'})">
-              Lihat Panduan
+            <button class="btn btn-ghost btn-lg" onclick="document.getElementById('mulai').scrollIntoView({behavior:'smooth'})">
+              Latihan Per Bagian
             </button>
           </div>
         </div>
 
         <div class="hero-card reveal reveal-d1" aria-hidden="true">
-          <div class="hc-badge">Score Report Preview</div>
+          <div class="hc-badge" id="hc-badge">Score Report Preview</div>
           <div class="hc-score">
             <div class="hc-ring">
               <svg width="118" height="118" viewBox="0 0 118 118">
@@ -198,7 +198,7 @@
             </div>
             <div class="hc-meta">
               <b id="hc-level">B2 · Upper-Intermediate</b>
-              Siap untuk tes asli? Bandingkan prediksi skormu dengan target universitas.
+              <span id="hc-desc">Siap untuk tes asli? Bandingkan prediksi skormu dengan target universitas.</span>
             </div>
           </div>
           <div class="hc-rows">
@@ -210,39 +210,18 @@
       </div>
     </section>
 
-    <!-- Panduan : 3 langkah interaktif -->
-    <section class="section" id="panduan" style="padding-top:28px">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-eyebrow">Langkah 2 · Cara Pakai</div>
-          <h2 class="section-title">3 langkah mulai latihan</h2>
-          <p class="section-desc">Klik tiap langkah untuk lihat caranya. Anak sampai dewasa langsung paham.</p>
-        </div>
-        <div class="guide-grid reveal" id="guide-grid">
-          <button class="guide-card on" data-guide="0" aria-expanded="true">
-            <span class="guide-num">1</span>
-            <span class="guide-body"><b>Pilih latihan</b><span>Pencet satu bagian atau Full Test di bawah.</span></span>
-          </button>
-          <button class="guide-card" data-guide="1" aria-expanded="false">
-            <span class="guide-num">2</span>
-            <span class="guide-body"><b>Kerjakan soal</b><span>Satu soal per layar, ada timer & tombol flag.</span></span>
-          </button>
-          <button class="guide-card" data-guide="2" aria-expanded="false">
-            <span class="guide-num">3</span>
-            <span class="guide-body"><b>Lihat skor</b><span>Skor 310–677 + pembahasan tiap soal.</span></span>
-          </button>
-        </div>
-        <div class="guide-panel reveal" id="guide-panel" aria-live="polite"></div>
-      </div>
-    </section>
+    <!-- Resume Draft Banner (shown if unfinished section exists) -->
+    <div class="wrap">
+      <div class="resume-banner" id="resume-banner" role="region" aria-label="Lanjutkan latihan terakhir"></div>
+    </div>
 
     <!-- Modes -->
-    <section class="section" id="mulai">
+    <section class="section" id="mulai" style="padding-top:28px">
       <div class="wrap">
         <div class="section-head reveal">
-          <div class="section-eyebrow">Langkah 1 · Pilih</div>
+          <div class="section-eyebrow">Langkah 1 · Pilih Mode</div>
           <h2 class="section-title">Mau latihan apa hari ini?</h2>
-          <p class="section-desc">Pilih satu bagian untuk fokus, atau Full Test untuk simulasi lengkap seperti ujian asli.</p>
+          <p class="section-desc">Pilih satu bagian untuk fokus (bisa Mode Latihan dengan pembahasan langsung atau Mock Test), atau Full Test untuk simulasi ujian asli.</p>
         </div>
         <div class="mode-grid">
           <button class="mode-card listening reveal" onclick="App.openSectionPicker('listening')">
@@ -251,7 +230,7 @@
               <span class="mode-time">± 35 mnt</span>
             </div>
             <h3>Listening</h3>
-            <p>Short conversations, longer talks, dan academic lectures — audio dibacakan narasi natural.</p>
+            <p>Short conversations, longer talks, dan academic lectures — audio multi-pembicara yang jelas.</p>
             <span class="mode-go">Latihan Listening <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
           </button>
 
@@ -261,7 +240,7 @@
               <span class="mode-time">~25 mnt</span>
             </div>
             <h3>Structure</h3>
-            <p>Sentence completion dan error identification — dua tipe soal grammar khas TOEFL ITP.</p>
+            <p>Sentence completion dan error identification bergaris bawah — dua tipe soal grammar khas TOEFL ITP.</p>
             <span class="mode-go">Latihan Structure <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
           </button>
 
@@ -271,7 +250,7 @@
               <span class="mode-time">~55 mnt</span>
             </div>
             <h3>Reading</h3>
-            <p>Passage akademik dengan main idea, detail, inference, vocabulary, dan reference questions.</p>
+            <p>Passage akademik berdampingan dengan soal main idea, detail, inference, vocabulary, dan reference.</p>
             <span class="mode-go">Latihan Reading <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
           </button>
 
@@ -282,7 +261,7 @@
                 <span class="mode-time">± 1 jam 55 mnt</span>
               </div>
               <h3>Full Test — simulasi ujian asli</h3>
-              <p>Tiga section berurutan tanpa jeda dikte, timer independen, dan score report lengkap yang bisa disimpan sebagai gambar.</p>
+              <p>Tiga section berurutan dengan timer independen, jeda istirahat antar section, pacing analysis, dan score report yang bisa disimpan sebagai gambar.</p>
             </div>
             <div class="mode-full-right">
               <div class="mode-flow">
@@ -302,15 +281,60 @@
     <section class="section" id="sets" style="padding-top:20px">
       <div class="wrap">
         <div class="section-head reveal">
-          <div class="section-eyebrow">Langkah 1 · Pilih Soal</div>
+          <div class="section-eyebrow">Langkah 2 · Pilih Paket</div>
           <h2 class="section-title">Pilih paket soal</h2>
-          <p class="section-desc">Mulai dari paket pendek, naik ke Full Test 140 soal seperti ujian asli.</p>
+          <p class="section-desc">Mulai dari paket pendek 10 soal, naik ke Full Test 140 soal seperti ujian asli.</p>
         </div>
         <div class="sets-grid" id="sets-grid">
           <div class="skel" style="height:200px"></div>
           <div class="skel" style="height:200px"></div>
           <div class="skel" style="height:200px"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- History (shown when user has past attempts) -->
+    <section class="section history-wrap" id="history-wrap" style="padding-top:20px">
+      <div class="wrap">
+        <div class="history-head-row reveal">
+          <div class="section-head" style="margin-bottom:0">
+            <div class="section-eyebrow">Progress Kamu</div>
+            <h2 class="section-title" style="margin-bottom:0">Riwayat skor</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-soft btn-sm" href="/result">Lihat Report Terakhir</a>
+            <button class="btn btn-ghost btn-sm" onclick="App.clearHistory()">Hapus riwayat lokal</button>
+          </div>
+        </div>
+        <div class="history-summary-strip" id="history-summary"></div>
+        <div class="history-list" id="history-list"></div>
+        <div id="history-cloud-nudge"></div>
+      </div>
+    </section>
+
+    <!-- Panduan : 3 langkah interaktif -->
+    <section class="section" id="panduan" style="padding-top:28px">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-eyebrow">Cara Kerja · 3 Langkah</div>
+          <h2 class="section-title">3 langkah mulai latihan</h2>
+          <p class="section-desc">Klik tiap langkah untuk lihat caranya. Anak sampai dewasa langsung paham.</p>
+        </div>
+        <div class="guide-grid reveal" id="guide-grid">
+          <button class="guide-card on" data-guide="0" aria-expanded="true">
+            <span class="guide-num">1</span>
+            <span class="guide-body"><b>Pilih latihan</b><span>Pencet satu bagian atau Full Test di atas.</span></span>
+          </button>
+          <button class="guide-card" data-guide="1" aria-expanded="false">
+            <span class="guide-num">2</span>
+            <span class="guide-body"><b>Kerjakan soal</b><span>Satu soal per layar, ada timer &amp; tombol flag.</span></span>
+          </button>
+          <button class="guide-card" data-guide="2" aria-expanded="false">
+            <span class="guide-num">3</span>
+            <span class="guide-body"><b>Lihat skor</b><span>Skor 310–677 + pembahasan tiap soal.</span></span>
+          </button>
+        </div>
+        <div class="guide-panel reveal" id="guide-panel" aria-live="polite"></div>
       </div>
     </section>
 
@@ -394,17 +418,7 @@
       </div>
     </section>
 
-    <!-- History -->
-    <section class="section history-wrap" id="history-wrap">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-eyebrow">Progress Kamu</div>
-          <h2 class="section-title">Riwayat skor</h2>
-        </div>
-        <div class="history-list" id="history-list"></div>
-        <button class="btn btn-ghost btn-sm history-clear" onclick="App.clearHistory()">Hapus semua riwayat</button>
-      </div>
-    </section>
+    <!-- History removed from bottom; rendered above Panduan -->
   </div>
 
   <!-- ═══════════ TEST SHELL ═══════════ -->
@@ -427,6 +441,7 @@
 
     <div class="test-body">
       <div class="test-stage">
+        <div class="review-bar" id="review-bar" style="display:none"></div>
         <div class="stage-meta">
           <span class="qnum-chip" id="stage-qnum">Question 1</span>
           <span class="part-chip" id="stage-part">—</span>
@@ -434,18 +449,19 @@
         <div class="qstage" id="qstage">
           <div class="skel" style="height:260px"></div>
         </div>
-        <p class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> jawab · <kbd>←</kbd> prev · <kbd>→</kbd> next · <kbd>F</kbd> flag</p>
+        <p class="kbd-hint" id="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> jawab · <kbd>←</kbd> prev · <kbd>→</kbd> next · <kbd>F</kbd> flag</p>
       </div>
 
       <aside class="test-palette" id="test-palette" aria-label="Question navigator">
         <div class="palette-title">Navigator <span id="palette-count" style="color:var(--text)">0/0</span></div>
+        <div class="palette-filters" id="palette-filters"></div>
         <div class="palette-grid" id="palette-grid"></div>
-        <div class="palette-legend">
+        <div class="palette-legend" id="palette-legend">
           <span class="lgd"><span class="sw sw-answered"></span> Answered</span>
           <span class="lgd"><span class="sw sw-flag"></span> Flagged</span>
           <span class="lgd"><span class="sw sw-todo"></span> Empty</span>
         </div>
-        <button class="btn btn-accent palette-submit" id="palette-submit-btn" onclick="App.requestSubmit()"></button>
+        <button class="btn btn-accent palette-submit" id="palette-submit-btn" onclick="App.handlePaletteAction()"></button>
       </aside>
     </div>
   </div>
@@ -472,13 +488,13 @@
 
   <div id="bottomnav-mount"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="js/supabase-config.js?v=26"></script>
-  <script src="js/tts.js?v=26"></script>
-  <script src="js/timer.js?v=26"></script>
-  <script src="js/storage.js?v=26"></script>
-  <script src="js/scoring.js?v=26"></script>
-  <script src="js/auth.js?v=26"></script>
-  <script src="js/bottomnav.js?v=26"></script>
-  <script src="js/app.js?v=26"></script>
+  <script src="js/supabase-config.js?v=27"></script>
+  <script src="js/tts.js?v=27"></script>
+  <script src="js/timer.js?v=27"></script>
+  <script src="js/storage.js?v=27"></script>
+  <script src="js/scoring.js?v=27"></script>
+  <script src="js/auth.js?v=27"></script>
+  <script src="js/bottomnav.js?v=27"></script>
+  <script src="js/app.js?v=27"></script>
 </body>
 </html>

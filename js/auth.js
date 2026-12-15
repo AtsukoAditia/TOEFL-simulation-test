@@ -2,13 +2,14 @@
  * auth.js — Google sign-in (Supabase Auth) + sinkronisasi hasil test ke cloud.
  * Graceful: jika config belum diisi, semua fungsi no-op dan UI login disembunyikan.
  *
- * Dipakai: index.html + result.html + login.html
+ * Dipakai: index.html + result.html + login.html + account.html + leaderboard.html
  */
 (function () {
   "use strict";
 
   var sb = null;
   var ready = false;
+  var NEXT_STORAGE_KEY = "toefl.auth.next";
 
   function isConfigured() {
     return !!(window.SUPABASE_CONFIG &&
@@ -24,8 +25,7 @@
     }
     if (!sb) {
       sb = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-      // Re-render user chip saat auth berubah (login/logout)
-      sb.auth.onAuthStateChange(function (event, session) {
+      sb.auth.onAuthStateChange(function (event) {
         paintUserChip();
         try {
           if (event === "SIGNED_IN") {
@@ -43,11 +43,46 @@
 
   function getUser() {
     if (!ready) return Promise.resolve(null);
-    return sb.auth.getUser().then(function (r) { return r.data.user || null; });
+    return sb.auth.getUser().then(function (r) { return r.data.user || null; }).catch(function () { return null; });
+  }
+
+  function setPendingNext(next) {
+    try {
+      if (next) localStorage.setItem(NEXT_STORAGE_KEY, String(next));
+      else localStorage.removeItem(NEXT_STORAGE_KEY);
+    } catch (e) { /* noop */ }
+  }
+
+  function consumePendingNext() {
+    try {
+      var params = new URLSearchParams(location.search);
+      var fromQuery = params.get("next");
+      var fromStore = localStorage.getItem(NEXT_STORAGE_KEY);
+      localStorage.removeItem(NEXT_STORAGE_KEY);
+      return fromQuery || fromStore || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function resolveNextUrl(next) {
+    if (!next) return "./";
+    if (next === "account") return "/account";
+    if (next === "leaderboard") return "/leaderboard";
+    if (next === "result") return "/result";
+    if (next.indexOf("section:") === 0 || next.indexOf("fulltest") === 0) {
+      return "/?autostart=" + encodeURIComponent(next);
+    }
+    return "./";
   }
 
   function signInWithGoogle(next) {
     if (!ready) return;
+    var target = next;
+    if (!target) {
+      try { target = new URLSearchParams(location.search).get("next") || ""; } catch (e) { target = ""; }
+    }
+    if (target) setPendingNext(target);
     sb.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -141,8 +176,7 @@
     });
   }
 
-  /** Ambil leaderboard per periode: 'daily' | 'weekly' | 'monthly' (default).
-   *  'monthly' memakai view leaderboard_monthly (menggantikan leaderboard_30d). */
+  /** Ambil leaderboard per periode: 'daily' | 'weekly' | 'monthly' (default). */
   function fetchLeaderboard(limit, period) {
     limit = limit || 20;
     period = period || "monthly";
@@ -176,15 +210,15 @@
       var avatar = meta.avatar_url || "";
       mount.innerHTML =
         '<div class="user-chip-wrap">' +
-          '<button class="user-chip" id="user-chip-btn" aria-haspopup="true">' +
+          '<button class="user-chip" id="user-chip-btn" aria-haspopup="true" aria-expanded="false">' +
             (avatar ? '<img src="' + escapeAttr(avatar) + '" alt="" referrerpolicy="no-referrer">' :
               '<span class="user-chip-initial">' + escapeAttr(name.charAt(0).toUpperCase()) + "</span>") +
             '<span class="user-chip-name">' + escapeHtml(name) + "</span>" +
             '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
           "</button>" +
           '<div class="user-menu" id="user-menu" hidden>' +
-            '<a href="#history-wrap" id="menu-history">Riwayat skor</a>' +
-            '<a href="/login" id="menu-relogin">Akun</a>' +
+            '<a href="/#history-wrap" id="menu-history">Riwayat skor</a>' +
+            '<a href="/account" id="menu-account">Akun saya</a>' +
             '<button id="menu-logout">Keluar</button>' +
           "</div>" +
         "</div>";
@@ -193,10 +227,14 @@
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         menu.hidden = !menu.hidden;
+        btn.setAttribute("aria-expanded", menu.hidden ? "false" : "true");
       });
       document.getElementById("menu-logout").addEventListener("click", signOut);
       document.addEventListener("click", function closeMenu(e) {
-        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) menu.hidden = true;
+        if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) {
+          menu.hidden = true;
+          btn.setAttribute("aria-expanded", "false");
+        }
       });
     });
   }
@@ -212,7 +250,7 @@
 
   /** Batasi aksi hanya ke user login. Return Promise<boolean> boleh lanjut; kalau tidak, redirect ke login. */
   function requireAuth(trigger) {
-    if (!ready) return Promise.resolve(true); // config kosong → izinkan guest
+    if (!ready) return Promise.resolve(true);
     return getUser().then(function (user) {
       if (user) return true;
       var next = encodeURIComponent(trigger || "start-test");
@@ -228,6 +266,8 @@
     getUser: getUser,
     requireAuth: requireAuth,
     signInWithGoogle: signInWithGoogle,
+    consumePendingNext: consumePendingNext,
+    resolveNextUrl: resolveNextUrl,
     signOut: signOut,
     saveResult: saveResult,
     fetchHistory: fetchHistory,
