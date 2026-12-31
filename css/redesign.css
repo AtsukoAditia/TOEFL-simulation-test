@@ -1,66 +1,64 @@
-/* Hallmark · theme: piste (dealt 3/3) · piste: snow / night-piste · redesign: full · scope: site · genre: playful · built: 2026-12-31 */
-/* Critique: Replaced rounded gradient card-soup, dead mobile selectors, and eyebrow spam with crisp ruled exam-booklet architecture, single cobalt signal, tabular scores/timers, and real 44px mobile touch targets. */
-/* Waived: 64 (mono reserved for keyboard hints and clock numerals where tabular alignment matters), F7 (square 0-radius rules are the Piste material). */
+/* Custom Identity: Warm Friendly Academy (EdTech · Deep Teal, Warm Cream & Rounded Soft UI) */
 
 :root {
-  /* Core Piste (snow) tokens */
-  --bg: oklch(98.5% 0.005 260);
-  --bg-2: oklch(95.5% 0.008 260);
-  --surface: oklch(99.4% 0.003 260);
-  --surface-2: oklch(95.5% 0.008 260);
-  --surface-3: oklch(91% 0.01 260);
+  /* Core warm academy tokens */
+  --bg: #FAF6F0;
+  --bg-2: #F2ECE1;
+  --surface: #FFFFFF;
+  --surface-2: #F5F0E6;
+  --surface-3: #EAE2D3;
 
-  --ink: oklch(16% 0.012 260);
-  --text: oklch(16% 0.012 260);
-  --text-dim: oklch(34% 0.014 260);
-  --text-faint: oklch(48% 0.016 260);
-  --border: oklch(16% 0.012 260);
-  --border-soft: oklch(85% 0.012 260);
+  --ink: #1C2526;
+  --text: #1C2526;
+  --text-dim: #4A5658;
+  --text-faint: #6B787A;
+  --border: rgba(28, 37, 38, 0.14);
+  --border-soft: rgba(28, 37, 38, 0.08);
 
-  /* Single cobalt signal */
-  --primary: oklch(45% 0.22 264);
-  --primary-hover: oklch(36% 0.20 265);
-  --primary-ink: oklch(98.5% 0.004 260);
-  --primary-soft: oklch(95% 0.03 264);
+  /* Friendly forest teal primary */
+  --primary: #0F766E;
+  --primary-hover: #115E59;
+  --primary-ink: #FFFFFF;
+  --primary-soft: #E6F4F1;
 
-  /* Compat aliases mapped cleanly to cobalt / ink (no second loud accent) */
-  --accent: oklch(45% 0.22 264);
-  --accent-strong: oklch(36% 0.20 265);
-  --accent-ink: oklch(98.5% 0.004 260);
-  --color-focus: oklch(56% 0.22 28);
+  /* Compat aliases */
+  --accent: #0F766E;
+  --accent-strong: #115E59;
+  --accent-ink: #FFFFFF;
+  --color-focus: #D97706;
 
-  /* Semantic exam feedback only */
-  --ok: oklch(46% 0.14 162);
-  --ok-soft: oklch(94% 0.035 162);
-  --bad: oklch(52% 0.20 25);
-  --bad-soft: oklch(95% 0.03 25);
-  --warn: oklch(52% 0.15 70);
-  --warn-soft: oklch(95% 0.04 75);
+  /* Semantic exam feedback */
+  --ok: #15803D;
+  --ok-soft: #DCFCE7;
+  --bad: #BE123C;
+  --bad-soft: #FFE4E6;
+  --warn: #B45309;
+  --warn-soft: #FEF3C7;
 
-  /* Section accents (restrained tones compatible with snow paper) */
-  --teal: oklch(46% 0.14 185);
-  --teal-soft: oklch(94% 0.03 185);
-  --violet: oklch(46% 0.16 275);
-  --violet-soft: oklch(94% 0.03 275);
+  /* Section accents */
+  --teal: #0F766E;
+  --teal-soft: #E6F4F1;
+  --violet: #B45309;
+  --violet-soft: #FEF3C7;
 
   /* Overlay & utility tokens */
-  --overlay: oklch(14% 0.015 260 / 0.62);
-  --nav-bg: oklch(98.5% 0.005 260 / 0.94);
-  --selection-bg: oklch(50% 0.23 264 / 0.22);
-  --ring-tint: oklch(50% 0.23 264 / 0.18);
-  --danger-border: oklch(52% 0.20 25 / 0.45);
-  --danger-hover: oklch(91% 0.05 25);
-  --logo-frame: oklch(99.4% 0.003 260);
+  --overlay: rgba(28, 37, 38, 0.56);
+  --nav-bg: rgba(250, 246, 240, 0.92);
+  --selection-bg: rgba(15, 118, 110, 0.20);
+  --ring-tint: rgba(15, 118, 110, 0.18);
+  --danger-border: rgba(190, 18, 60, 0.35);
+  --danger-hover: #FFE4E6;
+  --logo-frame: #FFFFFF;
 
-  /* Geometry: crisp ruled exam booklet */
-  --radius-s: 0px;
-  --radius: 0px;
-  --radius-l: 0px;
+  /* Geometry: soft approachable rounded UI */
+  --radius-s: 8px;
+  --radius: 14px;
+  --radius-l: 20px;
   --rule-hair: 1px;
-  --rule-bar: 2px;
+  --rule-bar: 1px;
 
-  --shadow-soft: none;
-  --shadow-pop: 0 12px 32px oklch(14% 0.015 260 / 0.12);
+  --shadow-soft: 0 2px 10px rgba(28, 37, 38, 0.05);
+  --shadow-pop: 0 16px 36px rgba(28, 37, 38, 0.10);
 
   /* Typography */
   --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -75,50 +73,50 @@
 }
 
 [data-theme="dark"] {
-  --bg: oklch(14% 0.012 260);
-  --bg-2: oklch(18% 0.014 260);
-  --surface: oklch(18% 0.014 260);
-  --surface-2: oklch(22% 0.016 260);
-  --surface-3: oklch(27% 0.018 260);
+  --bg: #131919;
+  --bg-2: #1A2222;
+  --surface: #1E2828;
+  --surface-2: #243030;
+  --surface-3: #2C3A3A;
 
-  --ink: oklch(96% 0.006 260);
-  --text: oklch(96% 0.006 260);
-  --text-dim: oklch(80% 0.010 260);
-  --text-faint: oklch(68% 0.012 260);
-  --border: oklch(92% 0.008 260);
-  --border-soft: oklch(30% 0.016 260);
+  --ink: #F4F1EA;
+  --text: #F4F1EA;
+  --text-dim: #C8D0CE;
+  --text-faint: #98A6A4;
+  --border: rgba(244, 241, 234, 0.16);
+  --border-soft: rgba(244, 241, 234, 0.10);
 
-  --primary: oklch(62% 0.20 264);
-  --primary-hover: oklch(70% 0.18 264);
-  --primary-ink: oklch(12% 0.012 260);
-  --primary-soft: oklch(24% 0.05 264);
+  --primary: #2DD4BF;
+  --primary-hover: #5EEAD4;
+  --primary-ink: #0B1918;
+  --primary-soft: rgba(45, 212, 191, 0.14);
 
-  --accent: oklch(62% 0.20 264);
-  --accent-strong: oklch(70% 0.18 264);
-  --accent-ink: oklch(12% 0.012 260);
-  --color-focus: oklch(70% 0.20 28);
+  --accent: #2DD4BF;
+  --accent-strong: #5EEAD4;
+  --accent-ink: #0B1918;
+  --color-focus: #FBBF24;
 
-  --ok: oklch(70% 0.15 162);
-  --ok-soft: oklch(24% 0.05 162);
-  --bad: oklch(70% 0.19 25);
-  --bad-soft: oklch(25% 0.06 25);
-  --warn: oklch(76% 0.15 75);
-  --warn-soft: oklch(26% 0.05 75);
+  --ok: #4ADE80;
+  --ok-soft: rgba(74, 222, 128, 0.14);
+  --bad: #FB7185;
+  --bad-soft: rgba(251, 113, 133, 0.14);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
 
-  --teal: oklch(72% 0.13 185);
-  --teal-soft: oklch(24% 0.05 185);
-  --violet: oklch(74% 0.14 275);
-  --violet-soft: oklch(25% 0.06 275);
+  --teal: #2DD4BF;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --violet: #FBBF24;
+  --violet-soft: rgba(251, 191, 36, 0.14);
 
-  --overlay: oklch(6% 0.01 260 / 0.72);
-  --nav-bg: oklch(14% 0.012 260 / 0.94);
-  --selection-bg: oklch(62% 0.20 264 / 0.32);
-  --ring-tint: oklch(62% 0.20 264 / 0.28);
-  --danger-border: oklch(70% 0.19 25 / 0.5);
-  --danger-hover: oklch(30% 0.08 25);
-  --logo-frame: oklch(96% 0.006 260);
+  --overlay: rgba(8, 12, 12, 0.72);
+  --nav-bg: rgba(19, 25, 25, 0.92);
+  --selection-bg: rgba(45, 212, 191, 0.28);
+  --ring-tint: rgba(45, 212, 191, 0.24);
+  --danger-border: rgba(251, 113, 133, 0.45);
+  --danger-hover: rgba(251, 113, 133, 0.18);
+  --logo-frame: #F4F1EA;
 
-  --shadow-pop: 0 12px 36px oklch(4% 0.01 260 / 0.5);
+  --shadow-pop: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 /* ═══════════════ RESET ═══════════════ */
@@ -1969,4 +1967,194 @@ kbd {
   .tour-title { font-size: 22px; }
   .tour-body { font-size: 14.5px; margin-bottom: 10px; }
   .tour-tip { font-size: 13px; margin-bottom: 12px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   WARM FRIENDLY ACADEMY LAYER
+   Distinct EdTech personality: rounded cards, warm cream ground,
+   deep forest teal + warm amber accents, natural sentence case,
+   gentle elevation shadows (zero rigid exam-booklet brutalism).
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --font-display: "Plus Jakarta Sans", "Barlow", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", "Barlow", system-ui, -apple-system, sans-serif;
+  --radius-s: 10px;
+  --radius: 16px;
+  --radius-l: 22px;
+  --shadow-soft: 0 4px 20px rgba(28, 37, 38, 0.06);
+  --shadow-card: 0 12px 32px rgba(28, 37, 38, 0.08);
+}
+
+[data-theme="dark"] {
+  --shadow-soft: 0 6px 22px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 16px 38px rgba(0, 0, 0, 0.36);
+}
+
+body {
+  background-image:
+    radial-gradient(50% 40% at 88% 0%, rgba(15, 118, 110, 0.07), transparent 70%),
+    radial-gradient(40% 35% at 8% 12%, rgba(217, 119, 6, 0.06), transparent 70%);
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(50% 40% at 88% 0%, rgba(45, 212, 191, 0.09), transparent 70%),
+    radial-gradient(40% 35% at 8% 12%, rgba(251, 191, 36, 0.05), transparent 70%);
+}
+
+/* Friendly sentence-case headings */
+h1, h2, h3,
+.brand-text b,
+.hc-meta b,
+.toc b,
+.rel-card b,
+.foot-brand,
+.passage-head h4 {
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5.4vw, 58px);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.hero-kicker {
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* Pill / rounded modern EdTech buttons */
+.btn {
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  border-width: 1.5px;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.btn-lg { font-size: 16px; padding: 14px 28px; border-radius: 16px; }
+.btn-sm { font-size: 14px; padding: 8px 16px; border-radius: 12px; }
+
+.btn-accent,
+.btn-primary {
+  box-shadow: 0 8px 20px -6px rgba(15, 118, 110, 0.42);
+}
+.btn-accent:hover,
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.50);
+}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.btn-soft {
+  border-radius: 12px;
+}
+
+/* Frosted rounded top navbar */
+.topnav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+  box-shadow: 0 2px 12px rgba(28, 37, 38, 0.04);
+}
+.brand-mark {
+  border-radius: 10px;
+}
+.theme-toggle-btn,
+.hamburger-btn {
+  border-radius: 12px;
+}
+.nav-link {
+  border-radius: 10px;
+  border-bottom: none;
+}
+.nav-link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Elevated hero score card */
+.hero {
+  border-bottom: none;
+  padding: 52px 0 44px;
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+.hc-bar {
+  height: 10px;
+  border-radius: 999px;
+}
+.hc-bar > i,
+.hc-bar > span {
+  border-radius: 999px;
+}
+
+/* Cards, choices, modals, pickers, review stats */
+.feature-card,
+.mode-card,
+.sec-card,
+.rel-card,
+.stat-box,
+.review-stat,
+.picker-item,
+.card,
+.panel,
+.toc,
+.formula,
+.prose .formula {
+  border-radius: 18px !important;
+  border-width: 1px !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: var(--shadow-soft);
+}
+
+.choice {
+  border-radius: 14px !important;
+  border-width: 1.5px !important;
+  transition: transform 140ms var(--ease-out), border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.choice:hover {
+  transform: translateX(2px);
+}
+.pal-btn {
+  border-radius: 10px !important;
+}
+.exam-top,
+.exam-bar,
+.footer,
+.site-footer {
+  border-width: 1px !important;
+  border-color: var(--border-soft) !important;
+}
+.badge,
+.chip,
+.tag,
+.pill {
+  border-radius: 999px !important;
 }
