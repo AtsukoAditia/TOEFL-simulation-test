@@ -28,7 +28,8 @@
     pos: 0,                // current flat index
     reviewed: false,       // explanations shown (post submit)
     paletteFilter: "all",  // "all" | "empty" | "flagged" | "wrong" | "correct"
-    passageFontPx: 15,
+    readingMobileTab: "question", // "passage" | "question"
+    passageFontPx: 16,
     startedAt: 0,
     fullStartedAt: 0,
     full: { index: 0, results: {}, sections: ["listening", "structure", "reading"], allTimings: {}, reviewSections: {} }
@@ -284,9 +285,9 @@
       if (ring) ring.style.strokeDashoffset = 314.16 * (1 - e * ((target.score - 310) / (677 - 310)));
       if (p < 1) requestAnimationFrame(tick);
       else setTimeout(function () {
-        if ($("hc-bar-l")) $("hc-bar-l").style.width = (target.l / 68 * 100) + "%";
-        if ($("hc-bar-s")) $("hc-bar-s").style.width = (target.s / 68 * 100) + "%";
-        if ($("hc-bar-r")) $("hc-bar-r").style.width = (target.r / 67 * 100) + "%";
+        if ($("hc-bar-l")) $("hc-bar-l").style.transform = "scaleX(" + (target.l / 68) + ")";
+        if ($("hc-bar-s")) $("hc-bar-s").style.transform = "scaleX(" + (target.s / 68) + ")";
+        if ($("hc-bar-r")) $("hc-bar-r").style.transform = "scaleX(" + (target.r / 67) + ")";
         if ($("hc-num-l")) $("hc-num-l").textContent = target.l;
         if ($("hc-num-s")) $("hc-num-s").textContent = target.s;
         if ($("hc-num-r")) $("hc-num-r").textContent = target.r;
@@ -364,15 +365,14 @@
     });
 
     if (mixed) {
-      var mc = el("div", "set-card reveal in");
-      mc.style.borderColor = "rgba(246,185,59,0.45)";
+      var mc = el("div", "set-card set-card--mixed reveal in");
       mc.innerHTML =
-        '<span class="set-no" style="color:rgba(246,185,59,0.3)">∞</span>' +
+        '<span class="set-no">∞</span>' +
         '<div class="set-top-row"><span class="set-level-badge full">Acak 140 Soal</span></div>' +
         "<h4>" + esc(mixed.title) + "</h4>" +
         "<p>" + esc(mixed.description || "") + "</p>" +
-        '<div class="set-pills"><span class="set-pill">50 L</span><span class="set-pill">40 S</span><span class="set-pill">50 R</span><span class="set-pill" style="border-color:rgba(246,185,59,0.4);color:var(--accent)">Randomized</span></div>' +
-        '<div class="set-actions"><button class="btn btn-accent">Start Mixed Full Test</button></div>';
+        '<div class="set-pills"><span class="set-pill">50 L</span><span class="set-pill">40 S</span><span class="set-pill">50 R</span><span class="set-pill">Acak</span></div>' +
+        '<div class="set-actions"><button class="btn btn-primary">Mulai Mixed Full Test</button></div>';
       mc.querySelector("button").addEventListener("click", function () { startFullTestWith(mixed.id); });
       grid.appendChild(mc);
     }
@@ -590,7 +590,7 @@
 
   function shellUpdateProgress() {
     var total = STATE.flat.length, answered = Object.keys(STATE.answers).length;
-    $("tb-progress-fill").style.width = (total ? (answered / total * 100) : 0) + "%";
+    $("tb-progress-fill").style.transform = "scaleX(" + (total ? (answered / total) : 0) + ")";
     $("tb-progressbar").setAttribute("aria-valuenow", total ? Math.round(answered / total * 100) : 0);
     $("tb-progress-lbl").textContent = answered + " / " + total + " answered";
     $("tb-qpos").textContent = "Q " + (STATE.pos + 1) + " / " + total;
@@ -819,7 +819,13 @@
     stage.classList.toggle("is-reading", isReading);
 
     var html = '<div class="qcard' + (dir === "back" ? " back" : "") + '">';
-    if (isReading) html += '<div class="reading-split">';
+    if (isReading) {
+      html += '<div class="reading-mobile-tabs" role="tablist" aria-label="Tampilan soal Reading">' +
+        '<button type="button" class="rm-tab' + (STATE.readingMobileTab === "passage" ? " on" : "") + '" data-rm-btn="passage" role="tab" aria-selected="' + (STATE.readingMobileTab === "passage") + '">Teks Bacaan</button>' +
+        '<button type="button" class="rm-tab' + (STATE.readingMobileTab === "question" ? " on" : "") + '" data-rm-btn="question" role="tab" aria-selected="' + (STATE.readingMobileTab === "question") + '">Soal</button>' +
+      '</div>';
+      html += '<div class="reading-split" data-rm-tab="' + STATE.readingMobileTab + '">';
+    }
 
     // Passage (reading — left column on desktop)
     if (isReading) {
@@ -942,8 +948,9 @@
 
     html += '<div class="stage-controls">' +
       '<div class="sc-group">' +
-        '<button class="btn btn-soft" onclick="App.prev()" ' + (STATE.pos === 0 ? "disabled" : "") + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Prev</button>' +
-        '<button class="btn btn-soft btn-flag-toggle' + (STATE.flagged[q.id] ? " on" : "") + '" onclick="App.toggleFlag()" id="stage-flag-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> ' + (STATE.flagged[q.id] ? "Flagged" : "Flag") + "</button>" +
+        '<button class="btn btn-soft" onclick="App.prev()" ' + (STATE.pos === 0 ? "disabled" : "") + ' aria-label="Soal sebelumnya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Prev</button>' +
+        '<button class="btn btn-soft btn-flag-toggle' + (STATE.flagged[q.id] ? " on" : "") + '" onclick="App.toggleFlag()" id="stage-flag-btn" aria-label="Tandai soal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> ' + (STATE.flagged[q.id] ? "Flagged" : "Flag") + "</button>" +
+        '<button class="btn btn-soft sc-nav-btn" type="button" onclick="App.togglePaletteSheet()" aria-label="Daftar nomor soal">Nomor</button>' +
       "</div>" +
       '<div class="sc-group">' + nextOrSubmitBtn + "</div>" +
     "</div>";
@@ -973,6 +980,18 @@
     });
     stage.querySelectorAll("[data-err-idx]").forEach(function (seg) {
       seg.addEventListener("click", function () { selectChoice(q, Number(seg.dataset.errIdx)); });
+    });
+    stage.querySelectorAll("[data-rm-btn]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        STATE.readingMobileTab = tab.dataset.rmBtn;
+        var split = stage.querySelector(".reading-split");
+        if (split) split.setAttribute("data-rm-tab", STATE.readingMobileTab);
+        stage.querySelectorAll("[data-rm-btn]").forEach(function (b) {
+          var on = b.dataset.rmBtn === STATE.readingMobileTab;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      });
     });
 
     if (STATE.reviewed) paintReviewed(q);
@@ -1756,7 +1775,7 @@
     if (AUDIO.estDur > 0) {
       var p = Math.min(1, (performance.now() - AUDIO.startedAt) / AUDIO.estDur);
       var line = $("audio-progress");
-      if (line) line.style.width = (p * 100) + "%";
+      if (line) line.style.transform = "scaleX(" + p + ")";
     }
     AUDIO.raf = requestAnimationFrame(animateWave);
   }
@@ -1818,7 +1837,7 @@
       setAudioStatus(canReplay ? "Selesai — bisa replay" : "Selesai diputar", false);
       if (AUDIO.raf) cancelAnimationFrame(AUDIO.raf);
       drawIdleWave();
-      var line = $("audio-progress"); if (line) line.style.width = "100%";
+      var line = $("audio-progress"); if (line) line.style.transform = "scaleX(1)";
       return;
     }
     var seg = AUDIO.segments[AUDIO.segIdx];
@@ -1887,7 +1906,7 @@
       return;
     }
     stopAudio();
-    var line = $("audio-progress"); if (line) line.style.width = "0%";
+    var line = $("audio-progress"); if (line) line.style.transform = "scaleX(0)";
     audioPlay();
   }
 
