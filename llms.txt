@@ -1,0 +1,20 @@
+# TOEFL Yuk
+
+> Simulasi TOEFL gratis dan latihan TOEFL ITP online berbasis web (100% gratis, tanpa bayar) untuk penutur bahasa Indonesia. Mencakup Listening Comprehension, Structure & Written Expression, dan Reading Comprehension lengkap dengan timer, pembahasan tiap soal, estimasi skor 310–677, serta level CEFR.
+
+## Halaman Utama
+- [Simulasi & Latihan TOEFL Gratis](https://toeflyuk.my.id/): Aplikasi simulasi tes TOEFL ITP online (Full Test 140 soal atau latihan per bagian, mode Mock Test atau Latihan dengan pembahasan langsung).
+- [Simulasi TOEFL ITP Gratis 140 Soal](https://toeflyuk.my.id/simulasi-toefl-itp-gratis): Halaman panduan & pintu masuk cepat ke Full Test 115 menit.
+- [Peringkat Komunitas](https://toeflyuk.my.id/leaderboard): Papan skor harian, mingguan, dan 30 hari.
+- [Panduan Tes TOEFL Gratis](https://toeflyuk.my.id/panduan): Indeks artikel strategi, skor, dan jadwal latihan.
+
+## Panduan & Strategi
+- [Cara Menghitung Skor TOEFL ITP 310–677](https://toeflyuk.my.id/cara-menghitung-skor-toefl-itp)
+- [Tips Listening TOEFL ITP 50 Soal](https://toeflyuk.my.id/tips-listening-50-soal)
+- [Latihan Structure TOEFL ITP 40 Soal](https://toeflyuk.my.id/tips-structure-40-soal)
+- [Latihan Reading TOEFL ITP 50 Soal](https://toeflyuk.my.id/tips-reading-50-soal)
+- [Jadwal Latihan TOEFL 30 Hari](https://toeflyuk.my.id/jadwal-latihan-30-hari)
+- [Target Skor TOEFL untuk Beasiswa & Kerja](https://toeflyuk.my.id/target-skor-toefl-beasiswa-kerja)
+
+## Catatan
+- TOEFL Yuk adalah alat latihan mandiri dan tidak berafiliasi dengan ETS (Educational Testing Service). Skor yang dihasilkan merupakan estimasi untuk keperluan latihan.
