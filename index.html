@@ -113,7 +113,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/redesign.css?v=28" />
+  <link rel="stylesheet" href="css/redesign.css?v=29" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -312,7 +312,10 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title">Cara Pakai</h2>
-          <p class="section-desc">Klik tiap langkah untuk ringkasan singkat.</p>
+          <p class="section-desc">Klik tiap langkah untuk ringkasan singkat, atau mulai tur layar penuh.</p>
+          <div style="margin-top:12px">
+            <button type="button" class="btn btn-soft btn-sm" onclick="window.ToeflTour &amp;&amp; ToeflTour.start(0)">Mulai Tur Panduan</button>
+          </div>
         </div>
         <div class="guide-grid" id="guide-grid">
           <button class="guide-card on" data-guide="0" aria-expanded="true">
@@ -490,13 +493,14 @@
 
   <div id="bottomnav-mount"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="js/supabase-config.js?v=28"></script>
-  <script src="js/tts.js?v=28"></script>
-  <script src="js/timer.js?v=28"></script>
-  <script src="js/storage.js?v=28"></script>
-  <script src="js/scoring.js?v=28"></script>
-  <script src="js/auth.js?v=28"></script>
-  <script src="js/bottomnav.js?v=28"></script>
-  <script src="js/app.js?v=28"></script>
+  <script src="js/supabase-config.js?v=29"></script>
+  <script src="js/tts.js?v=29"></script>
+  <script src="js/timer.js?v=29"></script>
+  <script src="js/storage.js?v=29"></script>
+  <script src="js/scoring.js?v=29"></script>
+  <script src="js/auth.js?v=29"></script>
+  <script src="js/bottomnav.js?v=29"></script>
+  <script src="js/app.js?v=29"></script>
+  <script src="js/tour.js?v=29"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
  * Versioned cache — bump CACHE_VER tiap deploy mayor.
  */
 
-const CACHE_VER = "v28";
+const CACHE_VER = "v29";
 const STATIC_CACHE = `toefl-static-${CACHE_VER}`;
 const HTML_CACHE = `toefl-html-${CACHE_VER}`;
 
@@ -22,7 +22,8 @@ const PRECACHE = [
   "/js/scoring.js",
   "/js/storage.js",
   "/js/tts.js",
-  "/js/bottomnav.js"
+  "/js/bottomnav.js",
+  "/js/tour.js"
 ];
 // NB: data/ tidak diprecache — lazy-load saat user mulai test.
 
